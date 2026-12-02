@@ -49,7 +49,18 @@ export function Portfolio() {
         <div className="hero-composition">
           <div className="hero-copy">
             <a className="credential-link mono hero-enter" href="#credentials"><i/> ISTQB® CTFL certified</a>
-            <h1 id="hero-name" className="name"><span className="hero-enter word-first">Youssef</span><span className="hero-enter word-last">Rabei</span></h1>
+            <svg className="name-filters" width="0" height="0" aria-hidden="true">
+              <defs>
+                <filter id="hero-name-outline" x="-10%" y="-20%" width="120%" height="140%">
+                  <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="outer"/>
+                  <feMorphology in="SourceAlpha" operator="erode" radius="1" result="inner"/>
+                  <feComposite in="outer" in2="inner" operator="out" result="edge"/>
+                  <feFlood className="name-outline-color"/>
+                  <feComposite in2="edge" operator="in"/>
+                </filter>
+              </defs>
+            </svg>
+            <h1 id="hero-name" className="name"><span className="hero-enter word-first">Youssef</span>{' '}<span className="hero-enter word-last">Rabei</span></h1>
             <p className="professional-title hero-enter">{profile.role}</p>
             <p className="hero-intro hero-enter">{profile.intro}</p>
             <div className="actions hero-enter">

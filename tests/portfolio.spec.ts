@@ -18,19 +18,26 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByRole('heading', {level:1})).toHaveText(/^Youssef\s*Rabei$/)
 })
 
-test('hero initials share a visual left edge', async ({page}) => {
-  await expect(page.locator('.brand')).toHaveText(/^YR(?:QualityEngineering)?$/)
-  const [yEdge, rEdge] = await page.locator('.name').evaluate(async heading => {
+test('hero name keeps its responsive outline treatment', async ({page}, info) => {
+  const name = page.locator('.name')
+  await expect(name).toHaveAccessibleName('Youssef Rabei')
+  const [first, last] = await name.evaluate(async heading => {
     await document.fonts.ready
-    const style = getComputedStyle(heading)
-    const context = document.createElement('canvas').getContext('2d')!
-    context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
-    return Array.from(heading.children, line => {
-      const initial = line.textContent!.charAt(0)
-      return line.getBoundingClientRect().left - context.measureText(initial).actualBoundingBoxLeft
+    return Array.from(heading.children, word => {
+      const style = getComputedStyle(word)
+      const {left, top, right} = word.getBoundingClientRect()
+      return {left, top, right, size:style.fontSize, font:style.fontFamily, filter:style.filter, color:style.color}
     })
   })
-  expect(Math.abs(yEdge - rEdge)).toBeLessThan(1)
+  expect(first.size).toBe(last.size)
+  expect(first.font).toBe(last.font)
+  expect(first.filter).toBe('none')
+  expect(last.filter).toContain('#hero-name-outline')
+  const outline = await page.locator('.name-outline-color').evaluate(el => getComputedStyle(el).floodColor)
+  expect(outline).toBe(last.color)
+  if (info.project.name === 'desktop') expect(last.top).toBe(first.top)
+  else if (last.top !== first.top) expect(Math.abs(last.left - first.left)).toBeLessThan(4)
+  expect(last.right).toBeLessThanOrEqual(page.viewportSize()!.width)
 })
 
 test.afterEach(async ({ page }) => {
