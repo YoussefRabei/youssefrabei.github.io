@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Youssef Rabei — Software Test Engineer</title>
+  <meta name="description" content="Youssef Rabei, ISTQB-certified Software Test Engineer. Selected work in manual testing, API validation, and Playwright automation.">
+  <meta name="theme-color" content="#101110">
+  <link rel="canonical" href="https://youssefrabei.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Youssef Rabei — Software Test Engineer">
+  <meta property="og:description" content="Selected work in manual testing, API validation, and Playwright automation.">
+  <meta property="og:url" content="https://youssefrabei.github.io/">
+  <meta property="og:image" content="https://youssefrabei.github.io/portfolio-cover.webp">
+  <meta property="og:image:alt" content="Youssef Rabei’s editorial portfolio with a metallic olive quality-loop sculpture">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('yr-v2-theme') === 'light' ? 'light' : 'dark'
+      document.documentElement.dataset.theme = theme
+      document.documentElement.dataset.paused = String(localStorage.getItem('yr-v2-paused') === 'true')
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#f3f1e8' : '#101110')
+    } catch {}
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
