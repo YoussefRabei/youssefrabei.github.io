@@ -1,4 +1,4 @@
-"""Generate the public PDF from a JSON snapshot of src/portfolio.ts."""
+"""Generate a draft résumé from a JSON snapshot of src/portfolio.ts."""
 import json
 import sys
 from xml.sax.saxutils import escape
@@ -54,7 +54,7 @@ add(education["detail"])
 add(f'{profile["credential"]["title"]} · {profile["credential"]["date"]}')
 add(" / ".join(profile["languages"]))
 SimpleDocTemplate(
-    f'public/{profile["cv"]}', pagesize=A4, title=f'{profile["name"]} — Public Résumé',
+    "draft-resume.pdf", pagesize=A4, title=f'{profile["name"]} — Public Résumé',
     author=profile["name"], leftMargin=42, rightMargin=42,
     topMargin=38, bottomMargin=38,
 ).build(story)

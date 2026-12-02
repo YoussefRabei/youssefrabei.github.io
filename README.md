@@ -34,7 +34,7 @@ With a production preview running, use `npm run audit -- http://127.0.0.1:3000/`
 
 The source of truth is `src/portfolio.ts`. Professional information comes from the supplied CV, OrangeHRM scope is checked against its public repository, and the OpenMRS description is labeled as coming from the supplied V2 reference. Professional links include the public GitHub profile and repository and the LinkedIn URL supplied by Youssef.
 
-The attached original CV is not included. To regenerate the public résumé from site data, install ReportLab in a Python environment and run:
+The website serves the approved PDF at `public/Youssef_Rabei_CV.pdf` unchanged. The optional ReportLab script generates a separate draft from site data in the project root.
 
 ```bash
 node --input-type=module -e "import { profile, experience, skills, projects } from './src/portfolio.ts'; console.log(JSON.stringify({profile,experience,skills,projects}))" | python scripts/generate-resume.py

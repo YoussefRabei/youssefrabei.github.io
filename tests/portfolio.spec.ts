@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
 import AxeBuilder from '@axe-core/playwright'
 import { experience, profile, projects } from '../src/portfolio'
 
@@ -99,14 +100,20 @@ test('persists theme and honors system reduced motion', async ({page}) => {
 })
 
 test('downloads public PDF and checks verified external URLs', async ({page}) => {
-  const downloadPromise = page.waitForEvent('download')
-  await page.getByRole('link',{name:'Download CV'}).first().click()
-  const download = await downloadPromise
-  expect(download.suggestedFilename()).toBe('Youssef-Rabei-Resume.pdf')
-  expect(await download.failure()).toBeNull()
-  const response = await page.request.get(new URL(download.url()).pathname)
-  expect(response.headers()['content-type']).toContain('application/pdf')
-  expect((await response.body()).subarray(0,5).toString()).toBe('%PDF-')
+  const cvLinks = page.getByRole('link',{name:'Download CV'})
+  await expect(cvLinks).toHaveCount(2)
+  const original = await readFile(new URL('../public/Youssef_Rabei_CV.pdf', import.meta.url))
+  for (const link of await cvLinks.all()) {
+    const downloadPromise = page.waitForEvent('download')
+    await link.click()
+    const download = await downloadPromise
+    expect(download.suggestedFilename()).toBe('Youssef_Rabei_CV.pdf')
+    expect(await download.failure()).toBeNull()
+    expect(await readFile(await download.path())).toEqual(original)
+    const response = await page.request.get(new URL(download.url()).pathname)
+    expect(response.status()).toBe(200)
+    expect(response.headers()['content-type']).toContain('application/pdf')
+  }
   const expected = [profile.github, profile.linkedin, ...projects.flatMap(project => project.repository ? [project.repository] : [])]
   for (const href of expected) {
     const link = page.locator(`a[href="${href}"]`)

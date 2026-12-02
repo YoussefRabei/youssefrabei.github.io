@@ -20,7 +20,7 @@ function Section({ id, label, title, summary, animated, children }: { id:string;
 }
 
 function DownloadCV() {
-  return <a className="button secondary" href={import.meta.env.BASE_URL + profile.cv} download="Youssef-Rabei-Resume.pdf">Download CV <ArrowDown size={15}/></a>
+  return <a className="button secondary" href={import.meta.env.BASE_URL + profile.cv} download={profile.cv}>Download CV <ArrowDown size={15}/></a>
 }
 
 export function Portfolio() {

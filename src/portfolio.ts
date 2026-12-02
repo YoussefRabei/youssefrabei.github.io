@@ -4,7 +4,7 @@ export const profile = {
   intro: 'I test, validate and automate software with a quality-first mindset. Turning requirements into reliable digital experiences',
   github: 'https://github.com/YoussefRabei',
   linkedin: 'https://www.linkedin.com/in/youssef-rabei/',
-  cv: 'youssef-rabei-resume.pdf',
+  cv: 'Youssef_Rabei_CV.pdf',
   credential: { title: 'ISTQB® CTFL v4', date: 'Mar 2026', detail: 'Certified Tester Foundation Level' },
   education: { title: 'B.Sc. in Computer Science', university: 'October 6 University', dates: '2020 — 2024', detail: 'GPA 3.0 (Very Good). Graduation project rated Excellent' },
   languages: ['Arabic · Native', 'English · Professional proficiency'],
