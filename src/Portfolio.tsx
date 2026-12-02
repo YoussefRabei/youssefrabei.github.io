@@ -34,7 +34,7 @@ export function Portfolio() {
     <header className="masthead" onKeyDown={event => { if (event.key === 'Escape' && menu) { setMenu(false); menuButton.current?.focus() } }}>
       <motion.div className="scroll-progress" style={{scaleX:scrollYProgress}} aria-hidden="true"/>
       <div className="wrap masthead-inner">
-        <a className="brand" href="#home" aria-label="Youssef Rabei, home" onClick={() => setMenu(false)}>YR <b>.</b><span>Quality<br/>Engineering</span></a>
+        <a className="brand" href="#home" aria-label="Youssef Rabei, home" onClick={() => setMenu(false)}>YR<span>Quality<br/>Engineering</span></a>
         <nav aria-label="Main navigation" id="main-nav" className={menu ? 'open' : ''}>{nav.map(item => <a key={item} href={'#' + item.toLowerCase()} onClick={() => setMenu(false)}>{item}</a>)}</nav>
         <div className="header-buttons">
           <button type="button" className="icon-button" aria-label={prefs.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} onClick={() => prefs.setTheme(prefs.theme === 'dark' ? 'light' : 'dark')}>{prefs.theme === 'dark' ? <Sun size={15}/> : <Moon size={15}/>}</button>
@@ -49,7 +49,7 @@ export function Portfolio() {
         <div className="hero-composition">
           <div className="hero-copy">
             <a className="credential-link mono hero-enter" href="#credentials"><i/> ISTQB® CTFL certified</a>
-            <h1 id="hero-name" className="name"><span className="hero-enter word-first">Youssef</span><span className="hero-enter word-last">Rabei.</span></h1>
+            <h1 id="hero-name" className="name"><span className="hero-enter word-first">Youssef</span><span className="hero-enter word-last">Rabei</span></h1>
             <p className="professional-title hero-enter">{profile.role}</p>
             <p className="hero-intro hero-enter">{profile.intro}</p>
             <div className="actions hero-enter">
@@ -67,28 +67,28 @@ export function Portfolio() {
         </div>
       </section>
 
-      <Section id="about" label="01 / Profile" title="A quality-first mindset." animated={animated}>
+      <Section id="about" label="01 / Profile" title="A quality-first mindset" animated={animated}>
         <div className="about-content">
-          <p>I’m Youssef, an ISTQB-certified tester working across manual testing, API validation and browser automation. I design test cases, investigate defects and verify fixes, from the first requirement through regression testing.</p>
+          <p>I’m Youssef, an ISTQB-certified tester working across manual testing, API validation and browser automation. I design test cases, investigate defects and verify fixes, from the first requirement through regression testing</p>
           <TerminalSimulation animated={animated}/>
         </div>
       </Section>
 
-      <Section id="projects" label="02 / Selected work" title="Selected projects." summary="Explore the scope, tools and testing deliverables of my practical projects." animated={animated}>
+      <Section id="projects" label="02 / Selected work" title="Selected projects" summary="Explore the scope, tools and testing deliverables of my practical projects" animated={animated}>
         <ProjectCollection animated={animated}/>
       </Section>
 
-      <Section id="experience" label="03 / Professional experience" title="Experience." animated={animated}>
+      <Section id="experience" label="03 / Professional experience" title="Experience" animated={animated}>
         <ol className="timeline">{experience.map(entry => <motion.li key={entry.company} initial={false} whileInView={animated ? {x:[-9,0]} : undefined} viewport={{ once:true }} transition={{duration:.45}}>
           <p className="mono timeline-date">{entry.dates}</p><div><h3>{entry.title}</h3><p className="company">{entry.company}</p></div><ul>{entry.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
         </motion.li>)}</ol>
       </Section>
 
-      <Section id="skills" label="04 / Technical toolkit" title="Technical expertise." summary="Testing tools and practices across the software development lifecycle." animated={animated}>
+      <Section id="skills" label="04 / Technical toolkit" title="Technical expertise" summary="Testing tools and practices across the software development lifecycle" animated={animated}>
         <Toolkit animated={animated}/>
       </Section>
 
-      <Section id="credentials" label="05 / Credentials" title="Credentials." animated={animated}>
+      <Section id="credentials" label="05 / Credentials" title="Credentials" animated={animated}>
         <div className="credentials-grid">
           <article><p className="mono">Certification / {profile.credential.date}</p><h3>{profile.credential.title}</h3><p>{profile.credential.detail}</p></article>
           <article><p className="mono">Education / {profile.education.dates}</p><h3>{profile.education.title}</h3><p>{profile.education.university}</p><p>{profile.education.detail}</p></article>
@@ -96,8 +96,8 @@ export function Portfolio() {
         </div>
       </Section>
 
-      <Section id="contact" label="06 / Get in touch" title="Let’s build quality together." animated={animated}>
-        <p className="contact-intro">For QA opportunities or collaboration, connect on LinkedIn or explore my public work on GitHub.</p>
+      <Section id="contact" label="06 / Get in touch" title="Let’s build quality together" animated={animated}>
+        <p className="contact-intro">For QA opportunities or collaboration, connect on LinkedIn or explore my public work on GitHub</p>
         <div className="actions">
           <a className="button primary magnetic" href={profile.github} target="_blank" rel="noopener noreferrer" onPointerMove={event => trackPointer(event, animated)} onPointerLeave={resetPointer}>GitHub profile <ArrowUpRight size={16}/></a>
           <a className="button secondary" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn profile <ArrowUpRight size={16}/></a>

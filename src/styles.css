@@ -26,7 +26,6 @@ main:focus { outline:none; }
 .masthead-inner { height:74px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
 .scroll-progress { position:absolute; inset:0 0 auto; height:2px; background:var(--olive); transform-origin:left; pointer-events:none; }
 .brand { display:inline-flex; justify-self:start; align-items:center; gap:8px; font-size:1.54rem; font-weight:720; letter-spacing:-.10em; }
-.brand b { color:var(--olive); }
 .brand span { color:var(--muted); border-left:1px solid var(--line); padding-left:12px; font: .53rem/1.22 var(--mono); text-transform:uppercase; letter-spacing:.08em; }
 nav,.header-buttons { display:flex; align-items:center; }
 nav { gap:25px; }
@@ -57,7 +56,8 @@ nav a:hover { color:var(--ink); }
 .magnetic { transform:translate(calc(var(--mx,0)*10px),calc(var(--my,0)*8px)); }
 .hero-enter { animation:enter .65s cubic-bezier(.22,.72,.28,1) both; }
 .word-first { animation-delay:.06s; }
-.word-last { animation-delay:.12s; }
+/* Inter gives R a wider left side bearing than Y at the hero weight. */
+.word-last { position:relative; inset-inline-start:-.044em; animation-delay:.12s; }
 .professional-title { animation-delay:.18s; }
 .hero-intro { animation-delay:.24s; }
 .hero-copy .actions { animation-delay:.30s; }

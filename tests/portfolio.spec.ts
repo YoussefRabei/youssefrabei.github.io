@@ -15,7 +15,22 @@ test.beforeEach(async ({ page }) => {
   })
   const response = await page.goto('/')
   expect(response?.status()).toBe(200)
-  await expect(page.getByRole('heading', {level:1})).toHaveText(/Youssef\s*Rabei\./)
+  await expect(page.getByRole('heading', {level:1})).toHaveText(/^Youssef\s*Rabei$/)
+})
+
+test('hero initials share a visual left edge', async ({page}) => {
+  await expect(page.locator('.brand')).toHaveText(/^YR(?:QualityEngineering)?$/)
+  const [yEdge, rEdge] = await page.locator('.name').evaluate(async heading => {
+    await document.fonts.ready
+    const style = getComputedStyle(heading)
+    const context = document.createElement('canvas').getContext('2d')!
+    context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
+    return Array.from(heading.children, line => {
+      const initial = line.textContent!.charAt(0)
+      return line.getBoundingClientRect().left - context.measureText(initial).actualBoundingBoxLeft
+    })
+  })
+  expect(Math.abs(yEdge - rEdge)).toBeLessThan(1)
 })
 
 test.afterEach(async ({ page }) => {

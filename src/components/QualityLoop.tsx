@@ -61,7 +61,7 @@ export function QualityLoop({ motionEnabled }: { motionEnabled: boolean }) {
     <span className="figure-tag validate mono" aria-hidden="true">01 / Validate</span>
     <span className="figure-tag iterate mono" aria-hidden="true">02 / Iterate</span>
     <figcaption>
-      <em>Continuous quality.</em>
+      <em>Continuous quality</em>
       <span className="mono">{capableLayout && loaded && !failed && motionEnabled ? <>Interactive 3D<br/>Move to explore</> : <>Quality loop<br/>Metal study</>}</span>
     </figcaption>
   </figure>
